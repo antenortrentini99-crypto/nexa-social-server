@@ -1,0 +1,22 @@
+ATUALIZAR NEXA SOCIAL + NEXA PARTY NO RAILWAY
+
+IMPORTANTE: este pacote atualiza o serviço existente. Não crie outro projeto e não apague o Volume.
+
+1. Faça backup do repositório GitHub conectado ao serviço Railway.
+2. Abra a pasta do repositório que o Railway já usa.
+3. Copie para a raiz configurada do serviço os arquivos desta pasta: package.json, server.js, smoke-test.js, README.md e .gitignore.
+   Se o Railway usa um Root Directory específico, coloque os arquivos nele e preserve essa configuração.
+4. No Railway, abra o serviço e confira Settings > Build/Deploy. O Start Command deve ser `npm start`. Se o Railway detectar automaticamente o script, pode deixar automático.
+5. Na aba Variables, preserve NEXA_DATA_DIR=/data. Não apague PORT; a plataforma fornece essa variável.
+6. Preserve o Volume já ligado ao serviço, com Mount Path `/data`. NÃO remova, NÃO recrie e NÃO altere o caminho do Volume. Ele guarda contas, conversas, grupos e capas.
+7. Faça commit e push no GitHub. Aguarde o deploy automático ou faça redeploy do commit mais recente.
+8. Quando o deploy terminar como SUCCESS, visite:
+   https://nexa-social-server-production.up.railway.app/health
+9. A resposta deve conter `ok: true` e `version: "2.1.0"`.
+
+Se o deploy falhar:
+- Veja Deploy Logs e confirme que `npm install` instalou `ws`.
+- Confirme que package.json e server.js estão juntos na raiz configurada.
+- Confirme que Start Command é `npm start`.
+- Se existir NEXA_HOST=127.0.0.1, remova a variável ou mude para 0.0.0.0.
+- Não apague o Volume para tentar corrigir erro de deploy.
